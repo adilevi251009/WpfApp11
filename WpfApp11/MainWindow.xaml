@@ -1,0 +1,49 @@
+﻿<Window x:Class="WpfApp11.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="רשימת רכבים" Height="600" Width="800">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- כותרת -->
+        <TextBlock Text="רשימת רכבים" FontSize="24" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <!-- טבלת הרכבים -->
+        <DataGrid x:Name="carGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="שם" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="שנה" Binding="{Binding Year}" Width="*"/>
+                <DataGridTextColumn Header="צבע" Binding="{Binding Color}" Width="*"/>
+                <DataGridTextColumn Header="ספורט" Binding="{Binding IsSport}" Width="*"/>
+                <DataGridTextColumn Header="מושבים" Binding="{Binding Seats}" Width="*"/>
+                <DataGridTextColumn Header="יד" Binding="{Binding Hand}" Width="*"/>
+                <DataGridTextColumn Header="מחיר" Binding="{Binding Price}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- כפתורים ותוצאה -->
+        <StackPanel Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Center">
+            <WrapPanel Margin="0,0,0,10">
+                <Button Content="א" Click="BtnA_Click" Margin="2"/>
+                <Button Content="ב" Click="BtnB_Click" Margin="2"/>
+                <Button Content="ג" Click="BtnC_Click" Margin="2"/>
+                <Button Content="ד" Click="BtnD_Click" Margin="2"/>
+                <Button Content="ה" Click="BtnE_Click" Margin="2"/>
+                <Button Content="ו" Click="BtnF_Click" Margin="2"/>
+                <Button Content="ז" Click="BtnG_Click" Margin="2"/>
+                <Button Content="ח" Click="BtnH_Click" Margin="2"/>
+                <Button Content="ט" Click="BtnI_Click" Margin="2"/>
+                <Button Content="י" Click="BtnJ_Click" Margin="2"/>
+                <Button Content="יא" Click="BtnK_Click" Margin="2"/>
+            </WrapPanel>
+
+            <TextBlock x:Name="txtResult" FontSize="16" TextWrapping="Wrap" TextAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
